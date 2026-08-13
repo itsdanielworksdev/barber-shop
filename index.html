@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BladeFlow • Smart Barber Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
+        
+        :root {
+            --primary: #c2410c;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #c2410c;
+            transform: translateY(-2px);
+        }
+
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .time-slot {
+            transition: all 0.2s ease;
+        }
+        
+        .time-slot:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .time-slot.selected {
+            background-color: #c2410c;
+            color: white;
+            border-color: #c2410c;
+        }
+    </style>
+</head>
+<body class="tail-container bg-zinc-950 text-zinc-100">
+    <!-- NAVBAR -->
+    <nav class="bg-black border-b border-zinc-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-orange-600 rounded-xl flex items-center justify-center text-white font-bold text-2xl">✂️</div>
+                <div>
+                    <span class="heading-font text-3xl font-bold tracking-tight">EnuFlow</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#book" class="nav-link">Book Now</a>
+                <a href="#how" class="nav-link">How it Works</a>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button onclick="toggleLogin()" 
+                        class="px-5 py-2 text-sm font-semibold hover:bg-zinc-900 rounded-full border border-zinc-700 transition">
+                    Login
+                </button>
+                <button onclick="document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' })" 
+                        class="bg-orange-600 hover:bg-orange-700 px-6 py-2.5 rounded-2xl text-sm font-semibold flex items-center gap-2 transition">
+                    <i class="fas fa-calendar"></i>
+                    <span>Book Appointment</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero-bg h-screen flex items-center">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full text-sm mb-6">
+                    <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                    AI-Powered Scheduling
+                </div>
+                
+                <h1 class="heading-font text-6xl md:text-7xl leading-none font-bold mb-6">
+                    NEVER WAIT AGAIN.<br>
+                    <span class="text-orange-500">GET THE PERFECT CUT.</span>
+                </h1>
+                
+                <p class="text-xl text-zinc-300 mb-10">
+                    Intelligent appointment system for barbershops. AI suggests best times, 
+                    remembers your style, and optimizes barber schedules.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' })" 
+                            class="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-3xl text-lg font-semibold flex items-center gap-3">
+                        <i class="fas fa-bolt"></i>
+                        Book in 30 seconds
+                    </button>
+                    <button onclick="showDemoModal()" 
+                            class="border border-white/50 hover:border-white px-8 py-4 rounded-3xl text-lg font-medium flex items-center gap-3">
+                        <i class="fas fa-play"></i>
+                        Watch Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trust bar -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 bg-black/70 backdrop-blur-md px-8 py-3 rounded-3xl flex items-center gap-8 text-xs">
+            <div class="flex items-center gap-1">
+                <span class="text-yellow-400">★★★★★</span>
+                <span>4.98</span>
+            </div>
+            <div>Used by 120+ barbershops</div>
+            <div class="h-4 w-px bg-white/30"></div>
+            <div>Powered by AI</div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="py-20 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-orange-500 font-semibold tracking-widest">INTELLIGENT FEATURES</span>
+                <h2 class="heading-font text-5xl font-bold mt-3">Built for Barbers & Clients</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="service-card bg-zinc-800 p-8 rounded-3xl">
+                    <div class="w-14 h-14 bg-orange-500/10 text-orange-500 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                        🧠
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">AI Smart Scheduler</h3>
+                    <p class="text-zinc-400">Our AI predicts peak hours and suggests optimal slots based on historical data and weather.</p>
+                </div>
+                
+                <div class="service-card bg-zinc-800 p-8 rounded-3xl">
+                    <div class="w-14 h-14 bg-orange-500/10 text-orange-500 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                        📱
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Instant Booking</h3>
+                    <p class="text-zinc-400">Book, reschedule or cancel in seconds. Real-time updates for both client and barber.</p>
+                </div>
+                
+                <div class="service-card bg-zinc-800 p-8 rounded-3xl">
+                    <div class="w-14 h-14 bg-orange-500/10 text-orange-500 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                        👤
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Client Memory</h3>
+                    <p class="text-zinc-400">Remembers preferred style, products used, and special notes for perfect repeat service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING DEMO -->
+    <section id="booking-section" class="py-20 bg-black">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-10">
+                <!-- Left: Calendar -->
+                <div class="md:col-span-7 bg-zinc-900 rounded-3xl p-8">
+                    <h2 class="text-3xl font-semibold mb-8 flex items-center gap-3">
+                        <i class="fas fa-calendar-alt text-orange-500"></i>
+                        Select Date & Time
+                    </h2>
+                    
+                    <!-- Dynamic Calendar -->
+                    <div id="calendar-header" class="text-lg font-medium mb-6"></div>
+                    
+                    <div class="grid grid-cols-7 gap-2 mb-8 text-center text-sm">
+                        <div class="text-zinc-500">Sun</div>
+                        <div class="text-zinc-500">Mon</div>
+                        <div class="text-zinc-500">Tue</div>
+                        <div class="text-zinc-500">Wed</div>
+                        <div class="text-zinc-500">Thu</div>
+                        <div class="text-zinc-500">Fri</div>
+                        <div class="text-zinc-500">Sat</div>
+                        
+                        <!-- Days populated by JS -->
+                        <div id="calendar-days" class="col-span-7 grid grid-cols-7 gap-2"></div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h3 id="selected-date-header" class="font-medium mb-4 text-zinc-400">Available Slots</h3>
+                        <div id="time-slots" class="grid grid-cols-3 md:grid-cols-4 gap-3">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: Booking Form -->
+                <div class="md:col-span-5">
+                    <div class="bg-zinc-900 rounded-3xl p-8 sticky top-8">
+                        <h2 class="text-3xl font-semibold mb-6">Complete Your Booking</h2>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs uppercase tracking-widest mb-2 text-zinc-400">Service</label>
+                                <select id="service" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-orange-500">
+                                    <option value="full">Haircut + Beard - $55 (45 min)</option>
+                                    <option value="haircut">Classic Haircut - $35 (30 min)</option>
+                                    <option value="beard">Beard Trim - $25 (20 min)</option>
+                                    <option value="premium">Premium Style + Wash - $75 (60 min)</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-xs uppercase tracking-widest mb-2 text-zinc-400">Your Name</label>
+                                <input id="name" type="text" value="Alex Rivera" 
+                                       class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-orange-500">
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest mb-2 text-zinc-400">Phone</label>
+                                    <input id="phone" type="tel" value="(555) 123-9876" 
+                                           class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-orange-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest mb-2 text-zinc-400">Barber</label>
+                                    <select id="barber" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-orange-500">
+                                        <option>Mike Thompson (Senior)</option>
+                                        <option>Carlos Ruiz</option>
+                                        <option>Jamal Wright</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="pt-4">
+                                <button onclick="confirmBooking()" 
+                                        class="w-full bg-orange-600 hover:bg-orange-700 py-5 rounded-3xl text-lg font-semibold flex items-center justify-center gap-3">
+                                    <i class="fas fa-check-circle"></i>
+                                    CONFIRM APPOINTMENT
+                                </button>
+                            </div>
+                            
+                            <p class="text-center text-xs text-zinc-500">You will receive a confirmation via SMS and email</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS, TESTIMONIALS, FOOTER (unchanged) -->
+    <section id="how" class="py-20 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-5xl font-bold">How EnuFlow Works</h2>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="mx-auto w-20 h-20 bg-orange-500/10 rounded-full flex items-center justify-center text-4xl mb-6">1</div>
+                    <h4 class="font-semibold mb-2">Choose Service</h4>
+                    <p class="text-zinc-400 text-sm">Pick your style and preferred barber</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-20 h-20 bg-orange-500/10 rounded-full flex items-center justify-center text-4xl mb-6">2</div>
+                    <h4 class="font-semibold mb-2">AI Suggests Times</h4>
+                    <p class="text-zinc-400 text-sm">Smart slots based on real availability</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-20 h-20 bg-orange-500/10 rounded-full flex items-center justify-center text-4xl mb-6">3</div>
+                    <h4 class="font-semibold mb-2">Instant Confirmation</h4>
+                    <p class="text-zinc-400 text-sm">Get notified in real time</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-20 h-20 bg-orange-500/10 rounded-full flex items-center justify-center text-4xl mb-6">4</div>
+                    <h4 class="font-semibold mb-2">Enjoy Your Cut</h4>
+                    <p class="text-zinc-400 text-sm">Arrive, relax, and look sharp</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-zinc-900 p-8 rounded-3xl">
+                    <p class="italic">"Best barber booking system ever. I haven't waited once in 3 months."</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-700 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Marcus Lee</div>
+                            <div class="text-xs text-zinc-500">Regular Client</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-zinc-900 p-8 rounded-3xl">
+                    <p class="italic">"As a barber, my no-show rate dropped by 80%. The AI scheduling is magic."</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-700 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Tony "The EnuFlow" Garcia</div>
+                            <div class="text-xs text-zinc-500">Owner, SharpEdge Barbershop</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-zinc-900 p-8 rounded-3xl">
+                    <p class="italic">"The memory feature remembers exactly how I like my fade. Unreal."</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-700 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Jamal Khan</div>
+                            <div class="text-xs text-zinc-500">Client since 2024</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-16 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-orange-600 rounded-2xl flex items-center justify-center text-xl">✂️</div>
+                    <span class="heading-font text-3xl font-bold">EnuFlow</span>
+                </div>
+                <div class="text-zinc-500 text-sm text-center md:text-right">
+                    © 2026 Intelligent Appointment System Demo
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SUCCESS MODAL -->
+    <div id="success-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[100]">
+        <div class="bg-zinc-900 rounded-3xl max-w-md w-full mx-4 p-10 text-center">
+            <div class="text-6xl mb-6">🎉</div>
+            <h3 class="text-3xl font-semibold mb-3">Booking Confirmed!</h3>
+            <p id="modal-details" class="text-zinc-400 mb-8"></p>
+            
+            <div class="bg-zinc-800 rounded-2xl p-5 text-left text-sm mb-8">
+                <div id="modal-service" class="flex justify-between py-2 border-b border-zinc-700"></div>
+                <div id="modal-time" class="flex justify-between py-2 border-b border-zinc-700"></div>
+                <div id="modal-total" class="flex justify-between py-2"></div>
+            </div>
+            
+            <div class="text-emerald-400 text-sm mb-6">
+                ✅ Confirmation sent to you<br>
+                📧 Notification sent to barber: <strong>chidexobasido@gmail.com</strong>
+            </div>
+            
+            <button onclick="closeModal()" 
+                    class="w-full py-4 bg-white text-black rounded-3xl font-semibold">
+                Back to Home
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let selectedDate = null;
+        let selectedTime = null;
+
+        function formatDate(date) {
+            return date.toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' });
+        }
+
+        function generateCalendar() {
+            const today = new Date();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+            
+            document.getElementById('calendar-header').textContent = 
+                today.toLocaleString('default', { month: 'long' }) + " " + currentYear;
+
+            const daysContainer = document.getElementById('calendar-days');
+            daysContainer.innerHTML = '';
+
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            // Empty slots
+            for (let i = 0; i < firstDay; i++) {
+                const empty = document.createElement('div');
+                empty.className = "h-10";
+                daysContainer.appendChild(empty);
+            }
+
+            // Actual days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayEl = document.createElement('div');
+                dayEl.className = `h-10 flex items-center justify-center rounded-xl cursor-pointer text-sm hover:bg-zinc-800 transition`;
+                dayEl.textContent = day;
+
+                const thisDate = new Date(currentYear, currentMonth, day);
+                
+                if (day === today.getDate()) {
+                    dayEl.classList.add('bg-orange-600', 'text-white');
+                    if (!selectedDate) selectDateElement(dayEl, thisDate);
+                } else if (thisDate < today.setHours(0,0,0,0)) {
+                    dayEl.classList.add('text-zinc-600', 'cursor-not-allowed');
+                } else {
+                    dayEl.onclick = () => selectDateElement(dayEl, thisDate);
+                }
+                daysContainer.appendChild(dayEl);
+            }
+        }
+
+        function selectDateElement(el, dateObj) {
+            document.querySelectorAll('#calendar-days div').forEach(d => {
+                d.classList.remove('bg-orange-600', 'text-white');
+            });
+            el.classList.add('bg-orange-600', 'text-white');
+
+            selectedDate = dateObj;
+            document.getElementById('selected-date-header').textContent = 
+                `Available Slots • ${formatDate(dateObj)}`;
+
+            populateTimeSlots();
+        }
+
+        function populateTimeSlots() {
+            const slotsContainer = document.getElementById('time-slots');
+            slotsContainer.innerHTML = `
+                <div onclick="selectTime(this)" class="time-slot border border-zinc-700 hover:border-orange-500 text-center py-4 rounded-2xl cursor-pointer">10:00 AM</div>
+                <div onclick="selectTime(this)" class="time-slot border border-zinc-700 hover:border-orange-500 text-center py-4 rounded-2xl cursor-pointer">11:30 AM</div>
+                <div onclick="selectTime(this)" class="time-slot border border-zinc-700 hover:border-orange-500 text-center py-4 rounded-2xl cursor-pointer">1:00 PM</div>
+                <div onclick="selectTime(this)" class="time-slot border border-zinc-700 hover:border-orange-500 text-center py-4 rounded-2xl cursor-pointer bg-orange-600 text-white">3:30 PM</div>
+                <div onclick="selectTime(this)" class="time-slot border border-zinc-700 hover:border-orange-500 text-center py-4 rounded-2xl cursor-pointer">4:45 PM</div>
+                <div onclick="selectTime(this)" class="time-slot border border-zinc-700 hover:border-orange-500 text-center py-4 rounded-2xl cursor-pointer">6:00 PM</div>
+            `;
+        }
+
+        function selectTime(el) {
+            document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedTime = el.textContent;
+        }
+
+        function confirmBooking() {
+            if (!selectedDate || !selectedTime) {
+                alert("Please select a date and time");
+                return;
+            }
+
+            const service = document.getElementById('service').options[document.getElementById('service').selectedIndex].text;
+            const name = document.getElementById('name').value;
+            const barber = document.getElementById('barber').value;
+
+            // Fill modal
+            document.getElementById('modal-details').innerHTML = `
+                ${formatDate(selectedDate)} at ${selectedTime} with ${barber}
+            `;
+            document.getElementById('modal-service').innerHTML = `
+                <span>Service</span><span class="font-medium">${service}</span>
+            `;
+            document.getElementById('modal-time').innerHTML = `
+                <span>Time</span><span class="font-medium">${selectedTime} • 45 mins</span>
+            `;
+            document.getElementById('modal-total').innerHTML = `
+                <span>Total</span><span class="font-medium text-orange-500">$55</span>
+            `;
+
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Simulate sending email to barber
+            console.log(`📧 Booking notification sent to chidexobasido@gmail.com`);
+            console.log(`Customer: ${name}`);
+            console.log(`Service: ${service}`);
+            console.log(`Date: ${formatDate(selectedDate)} at ${selectedTime}`);
+            console.log(`Barber: ${barber}`);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleLogin() {
+            alert("Demo Login\n\nWelcome back, Alex! 👋\n\n(This is a static demo)");
+        }
+
+        function showDemoModal() {
+            alert("🎥 Demo Video (Imagined)\n\nIn a real implementation, this would show a 45-second video of the AI scheduling in action.");
+        }
+
+        // Initialize
+        window.onload = function() {
+            generateCalendar();
+        };
+
+        // Keyboard shortcut
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+                document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
